@@ -1,6 +1,6 @@
 const pageLoader = document.querySelector(".page-loader");
 if (pageLoader && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const minimumLoaderDuration = 5000;
+  const minimumLoaderDuration = 3000;
   const loaderStartedAt = performance.now();
   document.documentElement.classList.add("is-loading");
   const dismissLoader = () => {
