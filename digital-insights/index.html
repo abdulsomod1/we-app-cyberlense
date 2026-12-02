@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111417">
+  <title>DIGITAL INSIGHTS | Device Activity Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle icon-button" id="menuToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="#" data-page="overview" aria-label="Digital Insights overview">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>DIGITAL</strong><strong>INSIGHTS</strong></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="header-shortcut" data-page="communication" aria-label="Messages"><span class="shortcut-icon cyan">◆</span></button>
+      <button class="header-shortcut" data-page="calls" aria-label="Calls"><span class="shortcut-icon green">☎</span></button>
+      <button class="header-shortcut" data-page="analytics" aria-label="Analytics"><span class="shortcut-icon orange">▥</span></button>
+      <div class="action-wrap">
+        <button class="icon-button notification-button" id="notificationButton" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <div class="dropdown notification-dropdown" id="notificationDropdown">
+          <div class="dropdown-head"><strong>Notifications</strong><button id="markRead">Mark all read</button></div>
+          <button class="notification-item"><span class="item-icon orange">i</span><span><strong>Location updated</strong><small>New York • 2 min ago</small></span></button>
+          <button class="notification-item"><span class="item-icon cyan">✓</span><span><strong>Device synchronized</strong><small>Today at 10:42 AM</small></span></button>
+        </div>
+      </div>
+      <div class="action-wrap">
+        <button class="profile-button" id="profileButton" aria-label="Open profile menu">
+          <img src="https://i.pravatar.cc/96?img=12" alt="Alex Morgan">
+          <span><strong>Alex Morgan</strong><small>Administrator</small></span>
+          <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+        <div class="dropdown profile-dropdown" id="profileDropdown">
+          <button data-page="device"><span>⚙</span> Device information</button>
+          <button data-page="settings"><span>◉</span> Account settings</button>
+          <button id="signOut"><span>↗</span> Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav" aria-label="Primary navigation">
+      <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span><span>Overview</span></button>
+      <button class="nav-item" data-page="communication"><span class="nav-icon">◫</span><span>Communication Insights</span></button>
+      <button class="nav-item" data-page="calls"><span class="nav-icon">☎</span><span>Call History</span></button>
+      <button class="nav-item" data-page="media"><span class="nav-icon">▧</span><span>Media Gallery</span></button>
+      <button class="nav-item" data-page="updates"><span class="nav-icon">◉</span><span>Social Updates</span></button>
+      <button class="nav-item" data-page="locations"><span class="nav-icon">⌖</span><span>Location History</span></button>
+      <button class="nav-item" data-page="screen"><span class="nav-icon">▣</span><span>Screen Records</span></button>
+      <button class="nav-item" data-page="device"><span class="nav-icon">▰</span><span>Device Information</span></button>
+      <button class="nav-item" data-page="analytics"><span class="nav-icon">▥</span><span>Activity Analytics</span></button>
+      <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <section class="app-shortcuts" aria-label="Application shortcuts">
+      <button data-page="communication"><span class="app-circle whatsapp">W</span><small>Messages</small></button>
+      <button data-page="calls"><span class="app-circle phone">☎</span><small>Calls</small></button>
+      <button data-page="media"><span class="app-circle photos">▧</span><small>Photos</small></button>
+      <button data-page="updates"><span class="app-circle instagram">◎</span><small>Updates</small></button>
+      <button data-page="locations"><span class="app-circle maps">⌖</span><small>Maps</small></button>
+      <button data-page="screen"><span class="app-circle records">▣</span><small>Records</small></button>
+      <button data-page="device"><span class="app-circle device">▰</span><small>Device</small></button>
+      <button data-page="analytics"><span class="app-circle analytics">▥</span><small>Analytics</small></button>
+    </section>
+    <div id="pageRoot"></div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="active" data-page="overview"><span>▦</span><small>Overview</small></button>
+    <button data-page="communication"><span>◫</span><small>Messages</small></button>
+    <button data-page="calls"><span>☎</span><small>Calls</small></button>
+    <button data-page="media"><span>▧</span><small>Media</small></button>
+    <button data-page="settings"><span>⚙</span><small>Settings</small></button>
+  </nav>
+
+  <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Media preview">
+    <button class="modal-close" id="modalClose" aria-label="Close preview">×</button>
+    <button class="modal-nav modal-prev" id="modalPrev" aria-label="Previous">‹</button>
+    <img id="modalImage" alt="Full screen preview">
+    <button class="modal-nav modal-next" id="modalNext" aria-label="Next">›</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
