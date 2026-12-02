@@ -39,6 +39,7 @@ html.is-loading .page-loader { visibility: visible; opacity: 1; }
 .brand-mark { display: inline-flex; width: 35px; height: 35px; color: var(--blue); }
 .brand-mark svg { width: 100%; }
 .brand-light { color: #78889a; font-weight: 500; }
+.company-email-link { color: #1766c1; text-decoration: underline; text-underline-offset: 2px; }
 .navigation { display: flex; align-items: center; gap: 36px; color: #506177; font-size: 15px; font-weight: 600; }
 .navigation > a:not(.nav-cta) { transition: color .2s ease; }
 .navigation > a:not(.nav-cta):hover, .footer-links a:hover { color: var(--blue); }
