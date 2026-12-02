@@ -52,21 +52,27 @@ if ("IntersectionObserver" in window) {
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 
-document.querySelector("#request-form").addEventListener("submit", (event) => {
-  event.preventDefault();
+const requestForm = document.querySelector("#request-form");
+if (requestForm) {
+  requestForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  const formData = new FormData(event.currentTarget);
-  const subject = `Cyberlensgroup consultation: ${formData.get("service")}`;
-  const body = [
-    `Name: ${formData.get("name")}`,
-    `Reply email: ${formData.get("email")}`,
-    `Service requested: ${formData.get("service")}`,
-    "",
-    `Message: ${formData.get("message")}`,
-  ].join("\n");
-  const mailto = `mailto:Cyberlensgroup@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const formData = new FormData(event.currentTarget);
+    const subject = `Cyberlensgroup consultation: ${formData.get("service")}`;
+    const body = [
+      `Name: ${formData.get("name")}`,
+      `Reply email: ${formData.get("email")}`,
+      `Service requested: ${formData.get("service")}`,
+      "",
+      `Message: ${formData.get("message")}`,
+    ].join("\n");
+    const mailto = `mailto:Cyberlensgroup@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-  document.querySelector("#request-feedback").textContent =
-    "Your email app should open with a draft. Review it and press Send there; this website does not send or store your request.";
-  window.location.href = mailto;
-});
+    const feedback = document.querySelector("#request-feedback");
+    if (feedback) {
+      feedback.textContent =
+        "Your email app should open with a draft. Review it and press Send there; this website does not send or store your request.";
+    }
+    window.location.href = mailto;
+  });
+}

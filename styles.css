@@ -183,6 +183,33 @@ h2 { margin-bottom: 0; color: var(--navy); font-size: clamp(34px,4vw,47px); font
 .contact-orb-one { top: -300px; left: -190px; }
 .contact-orb-two { right: -220px; bottom: -340px; }
 
+.wallet-guide { max-width: 860px; }
+.wallet-guide-header { margin-bottom: 38px; }
+.wallet-guide-header .eyebrow { margin-bottom: 16px; }
+.wallet-guide-header h1 { margin-bottom: 18px; font-size: clamp(38px,5vw,58px); }
+.wallet-guide-lead { max-width: 760px; color: #53687d; font-size: 19px; line-height: 1.75; }
+.wallet-guide-content { color: #42586e; font-size: 17px; line-height: 1.8; }
+.wallet-guide-content h2 { margin: 48px 0 16px; font-size: clamp(27px,3vw,34px); letter-spacing: -1px; }
+.wallet-guide-content h3 { margin: 26px 0 8px; color: var(--navy); font-size: 21px; }
+.wallet-guide-content ul, .wallet-guide-content ol { padding-left: 26px; }
+.wallet-guide-content li { margin: 0 0 12px; padding-left: 4px; }
+.wallet-guide-callout { margin: 30px 0; padding: 22px 24px; border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; color: #29455c; background: #eef9f6; }
+.wallet-guide-callout strong { color: var(--navy); }
+.wallet-guide-links { display: grid; gap: 12px; margin: 20px 0; padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: #f9fbfc; }
+.wallet-guide-links a { color: #145faf; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.wallet-guide-links p { margin: 0; font-size: 15px; }
+.wallet-guide-faq { margin-top: 40px; }
+.wallet-guide-faq details { border-bottom: 1px solid var(--line); }
+.wallet-guide-faq summary { padding: 18px 0; cursor: pointer; color: var(--navy); font: 700 17px var(--heading); }
+.wallet-guide-faq details p { margin: 0 0 20px; }
+.wallet-guide-footer { margin-top: 48px; padding-top: 26px; border-top: 1px solid var(--line); }
+.wallet-guide-footer p { font-size: 15px; }
+.resource-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.resource-card { padding: 24px; border: 1px solid #e7edf1; border-radius: 8px; background: #fff; transition: transform .2s ease,box-shadow .2s ease; }
+.resource-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(18,55,77,.07); }
+.resource-card h3 { margin-bottom: 10px; color: var(--navy); font-size: 19px; }
+.resource-card p { min-height: 76px; margin-bottom: 18px; color: #53687d; font-size: 15px; line-height: 1.7; }
+
 .site-footer { display: flex; min-height: 90px; align-items: center; justify-content: space-between; gap: 24px; padding: 20px max(calc((100vw - 1200px) / 2), 5.2vw); background: #fff; }
 .footer-brand { font-size: 15px; }
 .footer-brand .brand-mark { width: 30px; height: 30px; }
@@ -243,6 +270,15 @@ h2 { margin-bottom: 0; color: var(--navy); font-size: clamp(34px,4vw,47px); font
   .approach-inner { grid-template-columns: 1fr; gap: 42px; padding-top: 72px; padding-bottom: 72px; }
   .approach-copy > p:not(.eyebrow) { max-width: 470px; }
   .faq-layout { grid-template-columns: 1fr; gap: 35px; }
+  .resource-grid { grid-template-columns: 1fr; gap: 12px; }
+  .resource-card p { min-height: unset; }
+  .wallet-guide { padding-top: 56px; padding-bottom: 56px; }
+  .wallet-guide-lead { font-size: 17px; }
+  .wallet-guide-content { font-size: 16px; }
+  .wallet-guide-content h2 { margin-top: 38px; }
+  .wallet-guide-content h3 { font-size: 19px; }
+  .wallet-guide-callout, .wallet-guide-links { padding: 18px; }
+  .wallet-guide-faq summary { font-size: 16px; }
   .faq-heading h2 { font-size: 36px; }
   .faq-item summary { font-size: 16px; }
   .contact-section { padding: 68px 5vw; }
