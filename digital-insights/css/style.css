@@ -42,6 +42,41 @@ img { max-width:100%; }
 .whatsapp{background:linear-gradient(145deg,#3bd67b,#19a75d)}.phone{background:linear-gradient(145deg,#6cbbdf,#2385c2)}.photos{background:linear-gradient(145deg,#8c78e7,#6552c2)}.instagram{background:linear-gradient(145deg,#fd7d72,#a748a9)}.maps{background:linear-gradient(145deg,#55b8ef,#296fd1)}.records{background:linear-gradient(145deg,#faad51,#e64f67)}.device{background:linear-gradient(145deg,#48ccd1,#258c9f)}.analytics{background:linear-gradient(145deg,#7f89ec,#4b56b7)}
 .bottom-nav { display:none }
 .action-wrap { position:relative }
+.social-icons-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 12px;
+  padding-right: 16px;
+  border-right: 1px solid rgba(255,255,255,.12);
+}
+.social-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.72);
+  transition: all .25s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+.social-icon svg { width: 20px; height: 20px; transition: transform .2s ease; }
+.social-icon:hover { color: #fff; transform: translateY(-3px); }
+.social-icon:hover svg { transform: scale(1.12); }
+.social-icon.tiktok { color: rgba(255,255,255,.7); }
+.social-icon.tiktok:hover { color: #fff; background: rgba(255,255,255,.1); }
+.social-icon.whatsapp { color: #25d366; }
+.social-icon.whatsapp:hover { background: rgba(37,211,102,.18); transform: translateY(-3px); }
+.social-icon.telegram { color: #229ED9; }
+.social-icon.telegram:hover { background: rgba(0,136,204,.2); transform: translateY(-3px); }
+.social-icon.facebook { color: rgba(255,255,255,.7); }
+.social-icon.facebook:hover { color: #fff; background: rgba(24,119,242,.2); }
+.social-icon.add-more { background: rgba(255,255,255,.06); color: rgba(255,255,255,.4); border: 1px dashed rgba(255,255,255,.18); }
+.social-icon.add-more:hover { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.35); transform: translateY(-3px) rotate(90deg); }
+.social-icon.add-more svg { width: 16px; height: 16px; }
 .dropdown { position:absolute;right:0;top:54px;width:280px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 35px rgba(20,28,35,.16);color:var(--ink);display:none;padding:8px }
 .dropdown.open { display:block }
 .profile-dropdown { width:210px }.profile-dropdown button{width:100%;height:42px;border:0;background:none;text-align:left;border-radius:7px;padding:0 10px;color:#555}.profile-dropdown button:hover{background:#f3f6f7}.profile-dropdown button span{display:inline-block;width:28px;color:#16adbc}
