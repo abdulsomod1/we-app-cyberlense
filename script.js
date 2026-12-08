@@ -17,23 +17,43 @@ if (pageLoader && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   }
 }
 
-const menuToggle = document.querySelector(".menu-toggle");
+let menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".navigation");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-  navigation.classList.toggle("is-open", !isOpen);
-});
+if (navigation && !navigation.id) {
+  navigation.id = "primary-navigation";
+}
 
-navigation.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
+if (navigation && !menuToggle) {
+  const header = navigation.closest(".site-header");
+  if (header) {
+    menuToggle = document.createElement("button");
+    menuToggle.className = "menu-toggle";
+    menuToggle.type = "button";
     menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-controls", navigation.id);
     menuToggle.setAttribute("aria-label", "Open navigation");
-    navigation.classList.remove("is-open");
+    menuToggle.innerHTML = "<span></span><span></span>";
+    header.insertBefore(menuToggle, navigation);
+  }
+}
+
+if (menuToggle && navigation) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+    navigation.classList.toggle("is-open", !isOpen);
   });
-});
+
+  navigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      navigation.classList.remove("is-open");
+    });
+  });
+}
 
 const revealElements = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
