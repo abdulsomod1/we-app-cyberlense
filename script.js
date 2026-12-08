@@ -55,6 +55,80 @@ if (menuToggle && navigation) {
   });
 }
 
+const mainContent = document.querySelector("main");
+if (mainContent && !document.querySelector("#contact")) {
+  mainContent.insertAdjacentHTML("beforeend", `
+    <section class="contact-section" id="contact">
+      <div class="contact-orb contact-orb-one" aria-hidden="true"></div>
+      <div class="contact-orb contact-orb-two" aria-hidden="true"></div>
+      <div class="contact-content reveal">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> YOUR NEXT STEP STARTS HERE</p>
+        <h2>Let’s make your<br /><span>digital world safer.</span></h2>
+        <p>Reach out directly through the channel that works best for you. We’ll point you toward responsible, authorized support.</p>
+        <div class="contact-options" aria-label="Contact Cyberlensgroup">
+          <a class="contact-method" href="mailto:Cyberlensgroup@gmail.com">
+            <span class="contact-method-icon icon-email" aria-hidden="true">@</span>
+            <span class="contact-method-copy"><strong>Email</strong><small>Send us an email</small></span>
+            <span class="method-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-method" href="tel:+13054646467">
+            <span class="contact-method-icon icon-phone" aria-hidden="true">☎</span>
+            <span class="contact-method-copy"><strong>Call</strong><small>Call our team</small></span>
+            <span class="method-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-method" href="https://wa.me/13054646467" target="_blank" rel="noopener noreferrer">
+            <span class="contact-method-icon icon-whatsapp" aria-hidden="true">WA</span>
+            <span class="contact-method-copy"><strong>WhatsApp</strong><small>Message our team</small></span>
+            <span class="method-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-method" href="https://signal.me/#p/+13054646467" target="_blank" rel="noopener noreferrer">
+            <span class="contact-method-icon icon-signal" aria-hidden="true">S</span>
+            <span class="contact-method-copy"><strong>Signal</strong><small>Message our team</small></span>
+            <span class="method-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-method" href="https://t.me/+13054646467" target="_blank" rel="noopener noreferrer">
+            <span class="contact-method-icon icon-telegram" aria-hidden="true">TG</span>
+            <span class="contact-method-copy"><strong>Telegram</strong><small>Message our team</small></span>
+            <span class="method-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <form class="request-form" id="request-form">
+          <div class="request-form-heading">
+            <h3>Request a consultation</h3>
+            <p>Select the lawful support you’re looking for and we’ll prepare an email draft.</p>
+          </div>
+          <label>
+            <span>Your name</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Name" required />
+          </label>
+          <label>
+            <span>Email address</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label class="request-service">
+            <span>Service requested</span>
+            <select name="service" required>
+              <option value="" selected disabled>Choose a service</option>
+              <option>Recover a social media account I own</option>
+              <option>Cryptocurrency or digital asset recovery</option>
+              <option>Support with blackmail or sextortion</option>
+              <option>Check my own device or vehicle for unwanted tracking</option>
+              <option>General digital safety guidance</option>
+            </select>
+          </label>
+          <label class="request-message">
+            <span>How can we help?</span>
+            <textarea name="message" rows="3" maxlength="1000" placeholder="Briefly describe your concern." required></textarea>
+          </label>
+          <button type="submit" class="button button-primary request-submit">Continue in email <span aria-hidden="true">↗</span></button>
+          <p class="request-privacy">This opens a prefilled email draft; the website does not send or store your request. Never include passwords, recovery phrases, verification codes, or sensitive identification or financial details.</p>
+          <p class="request-feedback" id="request-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  `);
+}
+
 const revealElements = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
