@@ -197,6 +197,10 @@ h2 { margin-bottom: 0; color: var(--navy); font-size: clamp(34px,4vw,47px); font
 .wallet-guide-content h3 { margin: 26px 0 8px; color: var(--navy); font-size: 21px; }
 .wallet-guide-content ul, .wallet-guide-content ol { padding-left: 26px; }
 .wallet-guide-content li { margin: 0 0 12px; padding-left: 4px; }
+.question-guide-list a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 7px; color: #145faf; background: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; transition: border-color .2s ease,background .2s ease; }
+.question-guide-list a::after { flex: 0 0 auto; color: var(--blue); content: "↗"; text-decoration: none; }
+.question-guide-list a:hover { border-color: #a9c7e4; background: #f6fafe; }
+.question-guide-list a:focus-visible { outline: 3px solid rgba(17,100,216,.3); outline-offset: 2px; }
 .wallet-guide-callout { margin: 30px 0; padding: 22px 24px; border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; color: #29455c; background: #eef9f6; }
 .wallet-guide-callout strong { color: var(--navy); }
 .wallet-guide-links { display: grid; gap: 12px; margin: 20px 0; padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: #f9fbfc; }
